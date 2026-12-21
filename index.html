@@ -154,6 +154,36 @@
   .ar-grp .ar-gg{color:#fff;font-size:18px;margin-left:6px}
   @media(max-width:480px){.ar-grp{right:12px;bottom:12px;font-size:13px;gap:9px;padding:8px 11px 8px 8px}
     .ar-grp .ar-gi{width:34px;height:34px}.ar-grp .ar-gi svg{width:20px;height:20px}}
+  /* Datos del jugador + pago Yape */
+  .ff-field{display:block;margin-bottom:10px}
+  .ff-field span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+  .ff-field input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    font-size:16px;color:var(--txt);outline:none}
+  .ff-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,61,139,.15)}
+  .ff-field input.bad{border-color:#e0304e;box-shadow:0 0 0 3px rgba(224,48,78,.15)}
+  .ff-err{color:#e0304e;font-size:12px;font-weight:600;margin:-4px 0 8px;min-height:0}
+  .checkout.yape{background:linear-gradient(135deg,#742284,#9b3aa8)}
+  .pay{position:fixed;inset:0;z-index:110;background:rgba(40,10,30,.55);display:none;align-items:center;justify-content:center;padding:14px}
+  .pay.open{display:flex}
+  .pay-card{width:min(400px,100%);max-height:calc(100vh - 28px);overflow-y:auto;background:#fff;border-radius:22px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);padding:18px 18px 16px;position:relative;text-align:center}
+  .pay-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:none;background:#f3e8f5;
+    color:#742284;font-size:20px;font-weight:800;cursor:pointer}
+  .pay-card h3{font-size:20px;color:#742284;margin:2px 0 4px}
+  .pay-amt{font-size:32px;font-weight:900;color:#742284;margin:2px 0 10px}
+  .pay-amt small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .pay-qr{width:min(260px,75vw);height:auto;border-radius:16px;display:block;margin:0 auto;box-shadow:0 6px 18px rgba(116,34,132,.25)}
+  .pay-name{margin:10px 0 2px;font-size:14px}
+  .pay-name b{color:#742284}
+  .pay-num{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:15px;margin:4px 0}
+  .pay-num b{color:#742284;font-size:17px;letter-spacing:.5px}
+  .pay-copy{border:1px solid #d9b8e0;background:#faf5fb;color:#742284;font-weight:700;font-size:13px;border-radius:10px;padding:7px 10px;cursor:pointer}
+  .pay-save{display:inline-block;margin:4px 0 8px;font-size:13px;font-weight:700;color:#742284;text-decoration:underline}
+  .pay-steps{text-align:left;background:#faf5fb;border-radius:14px;padding:10px 14px 10px 30px;margin:6px 0 12px;font-size:13px;line-height:1.6}
+  .pay-who{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .pay-send{width:100%;border:none;cursor:pointer;padding:14px;border-radius:14px;font-weight:800;font-size:15px;
+    background:linear-gradient(135deg,var(--green),#1eae58);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+  .pay-back{margin-top:8px;background:none;border:none;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px;padding:8px}
   .music-btn{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:7px;
     background:#fff;border:1px solid var(--line);color:var(--txt);padding:10px 15px;border-radius:999px;
     font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow);transition:.15s}
@@ -276,15 +306,41 @@
   </div>
   <div class="items" id="items"><p class="empty">Tu carrito está vacío 🛒</p></div>
   <div class="drawer-foot">
+    <label class="ff-field"><span>ID de Free Fire *</span>
+      <input id="ffId" inputmode="numeric" autocomplete="off" placeholder="Ej: 1234567890" maxlength="13"></label>
+    <p class="ff-err" id="ffErr"></p>
+    <label class="ff-field"><span>Nick en el juego (opcional)</span>
+      <input id="ffNick" autocomplete="off" placeholder="Tu nombre en Free Fire" maxlength="30"></label>
     <div class="total-row"><span>Total</span><b id="total">S/ 0.00</b></div>
-    <button class="checkout" id="checkout" disabled onclick="checkout()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.6 14.3c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.3.4c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.5 0 1.1z"/></svg>
-      Enviar pedido por WhatsApp
-    </button>
-    <p class="note">Al enviar, se abrirá WhatsApp con tu pedido listo.</p>
+    <button class="checkout yape" id="checkout" disabled onclick="checkout()">Pagar con Yape</button>
+    <p class="note">Pagas con Yape y envías tu comprobante por WhatsApp.</p>
   </div>
 </aside>
 
+<div class="pay" id="pay" onclick="if(event.target===this)closePay()" role="dialog" aria-modal="true" aria-label="Pagar con Yape">
+  <div class="pay-card">
+    <button class="pay-x" onclick="closePay()" aria-label="Cerrar">×</button>
+    <h3>Paga con Yape</h3>
+    <div class="pay-amt" id="payAmt">S/ 0.00<small>Monto exacto a pagar</small></div>
+    <img class="pay-qr" src="assets/yape-qr.png" alt="QR de Yape para pagar">
+    <p class="pay-name">A nombre de: <b>Adriána Lu**</b></p>
+    <div class="pay-num">Yape: <b id="yapeNum">919 757 708</b>
+      <button type="button" class="pay-copy" onclick="copyYape(this)">Copiar número</button></div>
+    <a class="pay-save" href="assets/yape-qr.png" download="yape-aria-recargas.png">Guardar QR</a>
+    <ol class="pay-steps">
+      <li>Abre <b>Yape</b> y escanea el QR, o yapea al <b>919 757 708</b>.</li>
+      <li>¿Estás en el celular? Guarda el QR y en Yape elige <b>subir imagen</b> de tu galería.</li>
+      <li>Paga el <b>monto exacto</b> y toma captura del pago.</li>
+      <li>Toca el botón verde y envía la captura por WhatsApp.</li>
+    </ol>
+    <p class="pay-who" id="payWho"></p>
+    <button class="pay-send" onclick="sendProof()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.6 14.3c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.3.4c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.5 0 1.1z"/></svg>
+      Ya pagué, enviar comprobante
+    </button>
+    <button class="pay-back" onclick="closePay()">Volver al carrito</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <div class="promo" id="promo" role="dialog" aria-modal="true" aria-label="Agenda semanal">
   <div class="promo-card">
@@ -420,17 +476,51 @@ function updateCart(){
 function openCart(){ $("#drawer").classList.add('open'); $("#overlay").classList.add('open'); }
 function closeCart(){ $("#drawer").classList.remove('open'); $("#overlay").classList.remove('open'); }
 
-function checkout(){
-  const ids = Object.keys(cart);
-  if(!ids.length) return;
+/* ID de Free Fire + pago con Yape */
+const ffId=$("#ffId"), ffNick=$("#ffNick"), ffErr=$("#ffErr");
+try{ ffId.value=localStorage.getItem('ariaFFId')||''; ffNick.value=localStorage.getItem('ariaFFNick')||''; }catch(e){}
+ffId.addEventListener('input',()=>{ ffId.value=ffId.value.replace(/\D/g,''); ffId.classList.remove('bad'); ffErr.textContent=''; });
+
+function orderData(){
   let total=0, lines=[];
-  ids.forEach(id=>{
+  Object.keys(cart).forEach(id=>{
     const p = PRODUCTS.find(x=>x.id==id); const sub=p.price*cart[id]; total+=sub;
     lines.push(`• ${cart[id]}x ${p.name} (${p.sub}) — ${fmt(sub)}`);
   });
-  const msg = `¡Hola ${CONFIG.tienda}! 👋 Quiero hacer este pedido:%0A%0A`+
-    lines.join('%0A')+`%0A%0A*Total: ${fmt(total)}*%0A%0A¿Me indican cómo pagar?`;
-  const url = `https://wa.me/${CONFIG.whatsapp}?text=${msg}`;
+  return {total, lines};
+}
+
+function checkout(){
+  if(!Object.keys(cart).length) return;
+  const id=ffId.value.trim();
+  if(!/^\d{6,13}$/.test(id)){
+    ffId.classList.add('bad');
+    ffErr.textContent = id ? 'El ID debe tener solo números (entre 6 y 13).' : 'Escribe tu ID de Free Fire para continuar.';
+    ffId.focus(); return;
+  }
+  try{ localStorage.setItem('ariaFFId',id); localStorage.setItem('ariaFFNick',ffNick.value.trim()); }catch(e){}
+  const {total}=orderData();
+  $("#payAmt").innerHTML = fmt(total)+'<small>Monto exacto a pagar</small>';
+  const nick=ffNick.value.trim();
+  $("#payWho").textContent = 'Recarga para ID ' + id + (nick ? ' ('+nick+')' : '');
+  $("#pay").classList.add('open');
+}
+function closePay(){ $("#pay").classList.remove('open'); }
+
+function copyYape(b){
+  const n='919757708';
+  const ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar número',1500);};
+  try{ navigator.clipboard.writeText(n).then(ok,()=>{b.textContent=n;}); }catch(e){ b.textContent=n; }
+}
+function sendProof(){
+  const {total, lines}=orderData();
+  if(!lines.length) return;
+  const id=ffId.value.trim(), nick=ffNick.value.trim();
+  const msg = `¡Hola ${CONFIG.tienda}! 👋 Ya pagué por Yape este pedido:\n\n`+
+    lines.join('\n')+`\n\n*Total pagado: ${fmt(total)}*\n`+
+    `*ID de Free Fire:* ${id}\n`+(nick?`*Nick:* ${nick}\n`:'')+
+    `\nTe envío la captura del pago 👇`;
+  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
   const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener';
   document.body.appendChild(a); a.click(); a.remove();
 }
@@ -441,7 +531,7 @@ function showToast(t){
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600);
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ if($("#pay").classList.contains('open')) closePay(); else closeCart(); }});
 renderFilters(); renderGrid(); updateCart();
 
 /* 🎶 Música navideña (We Wish You a Merry Christmas, dominio público) */

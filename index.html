@@ -192,6 +192,18 @@
   .add{width:100%;border:none;cursor:pointer;padding:11px;border-radius:12px;font-weight:700;font-size:14px;
     background:linear-gradient(135deg,var(--accent),var(--rose));color:#fff;transition:.15s}
   .add:hover{filter:brightness(1.06)}
+
+  /* Tarjetas especiales (moño + Verificar ID por WhatsApp) */
+  .card.special{overflow:visible;margin-top:10px}
+  .card.special .gift-top{position:absolute;top:-9px;left:12px;right:12px;height:15px;border-radius:7px 7px 0 0}
+  .card.special .bow{position:absolute;left:50%;top:-13px;transform:translateX(-50%);width:54px;height:27px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+  .card.special .thumb{background:linear-gradient(160deg,#fff,#ffe9f4)}
+  .verif{display:flex;align-items:center;gap:6px;color:#1f9d57;font-weight:700;font-size:12px;margin-top:-4px}
+  .verif .vdot{width:8px;height:8px;border-radius:50%;background:#1f9d57;box-shadow:0 0 0 3px rgba(31,157,87,.18)}
+  .card.special .price-row{justify-content:space-between;align-items:center}
+  .verify-btn{display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-weight:800;font-size:13px;
+    padding:9px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:.15s}
+  .verify-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
   .add.added{background:linear-gradient(135deg,#b14fff,#e07bff);color:#fff}
 
   /* Cart drawer */
@@ -593,6 +605,15 @@ const PRODUCTS = [
   {id:7, cat:"Recargas ilimitadas", name:"5.600 + 560 Diamantes", sub:"Free Fire", price:135.00, old:null, tier:"l", tag:null, img:"assets/d6c.webp"},
   {id:8, cat:"Recargas ilimitadas", name:"11.200 + 1.120 Diamantes", sub:"Free Fire", price:260.90, old:null, tier:"xl", tag:null, img:"assets/d7c.webp"},
   {id:9, cat:"Recargas ilimitadas", name:"18.000 Diamantes", sub:"Free Fire · Mega Pack", price:390.00, old:null, tier:"xl", tag:null, img:"assets/d8c.webp"},
+  {id:101, cat:"Recargas especiales", special:true, name:"100 + 10 Diamantes", sub:"Free Fire", price:3.50, img:"assets/d1c.webp"},
+  {id:102, cat:"Recargas especiales", special:true, name:"310 + 31 Diamantes", sub:"Free Fire", price:10.50, img:"assets/d2c.webp"},
+  {id:103, cat:"Recargas especiales", special:true, name:"520 + 52 Diamantes", sub:"Free Fire", price:19.00, img:"assets/d3c.webp"},
+  {id:104, cat:"Recargas especiales", special:true, name:"1.060 + 106 Diamantes", sub:"Free Fire", price:30.90, img:"assets/d4c.webp"},
+  {id:105, cat:"Recargas especiales", special:true, name:"2.180 + 218 Diamantes", sub:"Free Fire", price:55.00, img:"assets/d5c.webp"},
+  {id:106, cat:"Recargas especiales", special:true, name:"3.240 + 324 Diamantes", sub:"Free Fire", price:80.00, img:"assets/d9c.webp"},
+  {id:107, cat:"Recargas especiales", special:true, name:"5.600 + 560 Diamantes", sub:"Free Fire", price:135.00, img:"assets/d6c.webp"},
+  {id:108, cat:"Recargas especiales", special:true, name:"11.200 + 1.120 Diamantes", sub:"Free Fire", price:260.90, img:"assets/d7c.webp"},
+  {id:109, cat:"Recargas especiales", special:true, name:"18.000 Diamantes", sub:"Free Fire · Mega Pack", price:390.00, img:"assets/d8c.webp"},
 ];
 PRODUCTS.find(p=>p.id===1).img = "assets/d1c.webp";
 
@@ -633,7 +654,7 @@ function renderGrid(){
     $("#grid").innerHTML = `<div class="grid-empty"><div class="ge-emoji">🎁</div><p><b>${activeCat}</b> estará disponible muy pronto.</p><a class="ge-wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a></div>`;
     return;
   }
-  $("#grid").innerHTML = list.map(p=>`
+  $("#grid").innerHTML = list.map((p,i)=> p.special ? cardSpecial(p,i) : `
     <div class="card">
       <div class="thumb ${p.light?'light':''}">${p.tag?`<span class="pill">${p.tag}</span>`:''}<div class="gem">${p.img?`<img class="dimg" src="${p.img}" alt="">`:gemSVG(p.tier)}</div></div>
       <h3>${p.name}</h3>
@@ -644,6 +665,27 @@ function renderGrid(){
       </div>
       <button class="add" id="add-${p.id}" onclick="addItem(${p.id})">Agregar al carrito</button>
     </div>`).join('');
+}
+const RIB = [['#e23b4e','#b81e30'],['#1f9d57','#15713f'],['#ff4fa0','#d92a7f'],['#2ab0e6','#1588b8']];
+function cardSpecial(p,i){
+  const r=RIB[i%RIB.length];
+  const msg='Hola ARIA RECARGAS \uD83D\uDC8E Quiero *'+p.name+'* ('+fmt(p.price)+'). ¿Me verificas mi ID de Free Fire?';
+  const wa='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg);
+  return `<div class="card special">
+    <div class="gift-top" style="background:${r[0]}"><svg class="bow" viewBox="0 0 60 30" aria-hidden="true">
+      <path d="M30 21 C 13 4 3 10 9 19 C 13 25 24 23 30 21 Z" fill="${r[0]}"/>
+      <path d="M30 21 C 47 4 57 10 51 19 C 47 25 36 23 30 21 Z" fill="${r[0]}"/>
+      <circle cx="30" cy="20" r="5.5" fill="${r[1]}"/></svg></div>
+    <div class="thumb light"><div class="gem"><img class="dimg" src="${p.img}" alt=""></div></div>
+    <h3>${p.name}</h3>
+    <div class="verif"><span class="vdot"></span>Verificamos tu ID</div>
+    <div class="price-row">
+      <span class="price">${fmt(p.price)}</span>
+      <a class="verify-btn" href="${wa}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" width="16" height="16" fill="#fff"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.4 1.7 6.3L4 29l7.4-1.9c1.8 1 3.9 1.5 6 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.4 1.1 1.2-4.3-.3-.4a10 10 0 0 1-1.6-5.5C5.4 9.9 10.1 5.3 16 5.3S26.6 9.9 26.6 15.5 21.9 25.8 16 25.8zm5.8-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+        Verificar ID</a>
+    </div>
+  </div>`;
 }
 
 function addItem(id){

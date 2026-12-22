@@ -708,7 +708,7 @@ const AGENDA = [
 <script>
 (function(){
   function daysToXmas(){var n=new Date(),y=n.getFullYear(),today=new Date(y,n.getMonth(),n.getDate());
-    var x=new Date(y,11,24);if(today>x) x=new Date(y+1,11,24);
+    var x=new Date(y,11,25);if(today>x) x=new Date(y+1,11,25);
     return Math.round((x-today)/86400000);}
   if(document.getElementById('xmas')) document.body.classList.add('xlock');
   var el=document.getElementById('xmasCount');

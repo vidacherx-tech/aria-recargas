@@ -612,6 +612,9 @@ const PRODUCTS = [
   {id:105, cat:"Recargas especiales", special:true, name:"2.180 + 218 Diamantes", sub:"Free Fire", price:46.00, img:"assets/d5c.webp"},
   {id:107, cat:"Recargas especiales", special:true, name:"5.600 + 560 Diamantes", sub:"Free Fire", price:105.00, img:"assets/d6c.webp"},
   {id:201, cat:"Pase Booyah", special:true, badge:"Disponible", cartBtn:true, name:"Pase Booyah", sub:"Free Fire", price:5.00, img:"assets/pase-booyah.webp"},
+  {id:301, cat:"Tarjetas", special:true, badge:false, cartBtn:true, name:"Tarjeta Básica", sub:"Free Fire", price:2.00, img:"assets/tarjeta-basica.webp"},
+  {id:302, cat:"Tarjetas", special:true, badge:false, cartBtn:true, name:"Tarjeta Semanal", sub:"Free Fire", price:7.50, img:"assets/tarjeta-semanal.webp"},
+  {id:303, cat:"Tarjetas", special:true, badge:false, cartBtn:true, name:"Tarjeta Mensual", sub:"Free Fire", price:33.00, img:"assets/tarjeta-mensual.webp"},
 ];
 PRODUCTS.find(p=>p.id===1).img = "assets/d1c.webp";
 
@@ -676,7 +679,7 @@ function cardSpecial(p,i){
       <circle cx="30" cy="20" r="5.5" fill="${r[1]}"/></svg></div>
     <div class="thumb light"><div class="gem"><img class="dimg" src="${p.img}" alt=""></div></div>
     <h3>${p.name}</h3>
-    <div class="verif"><span class="vdot"></span>${p.badge||"Verificamos tu ID"}</div>
+    ${p.badge===false?"":`<div class="verif"><span class="vdot"></span>${p.badge||"Verificamos tu ID"}</div>`}
     <div class="price-row"><span class="price">${fmt(p.price)}</span></div>
       ${p.cartBtn
         ? `<button class="verify-btn" id="add-${p.id}" onclick="addItem(${p.id})">🛒 Agregar al carrito</button>`

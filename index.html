@@ -17,10 +17,11 @@
     color:var(--txt);min-height:100vh;padding-bottom:40px}
   a{color:inherit;text-decoration:none}
 
+  body.xlock{overflow:hidden;height:100vh}
   /* Nieve + Navidad */
 
   /* Pantalla de bienvenida Navidad */
-  .xmas{position:fixed;inset:0;z-index:300;background:radial-gradient(1200px 600px at 75% 20%,#fff7fb,#ffeef6 60%,#ffe3ef);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+  .xmas{position:fixed;inset:0;min-height:100dvh;z-index:300;background:radial-gradient(1200px 600px at 75% 20%,#fff7fb,#ffeef6 60%,#ffe3ef);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
   .xmas.hide{opacity:0;visibility:hidden;transition:.45s}
   .xmas-inner{width:100%;max-width:1040px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
   .xmas-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);background:#fff;border:1px solid #ffd0e4;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(255,61,139,.12)}
@@ -718,10 +719,11 @@ const AGENDA = [
   function daysToXmas(){var n=new Date(),y=n.getFullYear(),today=new Date(y,n.getMonth(),n.getDate());
     var x=new Date(y,11,24);if(today>x) x=new Date(y+1,11,24);
     return Math.round((x-today)/86400000);}
+  if(document.getElementById('xmas')) document.body.classList.add('xlock');
   var el=document.getElementById('xmasCount');
   if(el){var d=daysToXmas();el.textContent= d<=0 ? '★ ¡Hoy es Navidad! 🎁' : (d===1?'★ ¡Falta 1 día para Navidad!':'★ Faltan '+d+' días para Navidad');}
 })();
-function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');setTimeout(function(){x.style.display='none';},500);}}
+function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}}
 </script>
 </body>
 </html>

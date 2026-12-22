@@ -29,6 +29,11 @@
   .xsanta{position:absolute;top:0;left:0;z-index:3;width:clamp(150px,22vw,250px);pointer-events:none;will-change:transform;
     filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transform:translate(-300px,-300px)}
   .xsanta svg{width:100%;height:auto;display:block;animation:xbob 1.2s ease-in-out infinite}
+  .xhoho{position:absolute;left:4%;top:-12%;background:#fff;color:#c1121f;font-weight:900;font-size:clamp(11px,1.1vw,15px);
+    padding:6px 12px;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.18);white-space:nowrap;
+    opacity:0;transform:scale(.5) translateY(8px);transform-origin:bottom left;transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .xhoho::after{content:"";position:absolute;left:22px;bottom:-7px;width:0;height:0;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+  .xhoho.show{opacity:1;transform:scale(1) translateY(0)}
   .xgifts{position:absolute;inset:0;z-index:3;pointer-events:none}
   .xgift{position:absolute;top:0;left:0;width:clamp(26px,3vw,38px);will-change:transform;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
   @keyframes xbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -310,6 +315,7 @@
   <canvas id="xsnow" aria-hidden="true"></canvas>
   <div class="xgifts" id="xgifts" aria-hidden="true"></div>
   <div class="xsanta" aria-hidden="true">
+    <div class="xhoho" id="xhoho">¡Ho ho ho! 🎅</div>
     <svg viewBox="0 0 322 150">
       <defs>
         <linearGradient id="sld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5f6d"/><stop offset="1" stop-color="#bf0d1e"/></linearGradient>
@@ -844,8 +850,8 @@ const AGENDA = [
   var xmas=document.getElementById('xmas'),santa=document.querySelector('.xsanta'),
       giftsLayer=document.getElementById('xgifts'),tree=document.querySelector('.xmas-tree');
   if(!xmas||!santa||!giftsLayer)return;
-  var D=9000, W0,W1,W2,W3,W4, T=[], raf2, lastP=1, dropped=false;
-  var COL=[['#ff5fa2','#fff'],['#43a8ff','#ffe27a'],['#39d353','#fff']];
+  var D=11000, W0,W1,W2,W3,W4, T=[], raf2, lastP=1, dropped=false, hoho=document.getElementById('xhoho');
+  var COL=[['#ff5fa2','#fff'],['#43a8ff','#ffe27a'],['#39d353','#fff'],['#ffb02e','#fff'],['#a35cff','#ffe27a'],['#ff5f5f','#fff']];
   function giftSVG(c){return '<svg viewBox="0 0 40 40">'+
     '<rect x="5" y="16" width="30" height="21" rx="3" fill="'+c[0]+'"/>'+
     '<rect x="5" y="16" width="30" height="7" rx="3" fill="rgba(255,255,255,.25)"/>'+
@@ -856,38 +862,45 @@ const AGENDA = [
     '</svg>';}
   function calc(){
     var Wd=window.innerWidth,H=window.innerHeight,tr=tree?tree.getBoundingClientRect():null;
-    var px,py,gy,gx;
-    if(tr&&tr.width>20){px=tr.left+tr.width*0.30;py=tr.top+tr.height*0.05;gy=tr.bottom-14;gx=tr.left+tr.width*0.04;}
-    else{px=Wd*0.72;py=H*0.18;gy=H*0.62;gx=Wd*0.60;}
-    W0=[-200,H*0.16];W1=[Wd*0.24,H*0.10];W2=[px,py];
-    W3=[(tr?tr.right:Wd*0.85)+60,(tr?tr.top+tr.height*0.18:H*0.30)];W4=[Wd+260,H*0.07];
-    gx=Math.max(10,gx);
-    T=[[gx,gy],[gx+(tr?tr.width*0.10:34),gy+4],[gx+(tr?tr.width*0.05:17),gy-16]];
+    var px,topY,gy,gx,w;
+    if(tr&&tr.width>20){
+      w=tr.width; var sideRoom=tr.left>150;
+      gy=Math.min(H-20,tr.bottom-14); gx=tr.left+tr.width*0.02;
+      if(sideRoom){ W2=[tr.left-30, Math.min(H*0.45, tr.top+tr.height*0.20)]; }   // costado izquierdo del arbol
+      else{ W2=[tr.left+tr.width*0.12, Math.max(H*0.07, tr.top+34)]; }            // esquina superior (movil)
+      W3=[tr.left+tr.width*0.5, Math.max(H*0.035, tr.top-40)];
+    }else{
+      w=260; gy=H*0.62; gx=Wd*0.58; W2=[Wd*0.6,H*0.3]; W3=[Wd*0.8,H*0.12];
+    }
+    W0=[-200,H*0.16];W1=[Wd*0.22,H*0.12];W4=[Wd+260,H*0.05];
+    gx=Math.max(8,gx);
+    T=[[gx,gy],[gx+w*0.09,gy+4],[gx+w*0.045,gy-18],[gx+w*0.17,gy-2],[gx+w*0.13,gy-22],[gx-w*0.02,gy-6]];
   }
   function ss(t){return t*t*(3-2*t);}
   function mix(a,b,t,s0,s1,r0,r1){var e=ss(t);return{x:a[0]+(b[0]-a[0])*e,y:a[1]+(b[1]-a[1])*e,sc:s0+(s1-s0)*e,rot:r0+(r1-r0)*e};}
   function at(p){
-    if(p<0.20)return mix(W0,W1,p/0.20,.82,.92,-5,-3);
-    if(p<0.40)return mix(W1,W2,(p-0.20)/0.20,.92,1,-3,0);
-    if(p<0.63)return mix(W2,W3,(p-0.40)/0.23,1,.92,0,4);
-    if(p<0.84)return mix(W3,W4,(p-0.63)/0.21,.92,.8,4,7);
-    return{x:W4[0],y:W4[1],sc:.8,rot:7};
+    if(p<0.20)return mix(W0,W1,p/0.20,.80,.86,-5,-3);
+    if(p<0.42)return mix(W1,W2,(p-0.20)/0.22,.86,.82,-3,0);
+    if(p<0.66)return mix(W2,W3,(p-0.42)/0.24,.82,.82,0,3);
+    if(p<0.85)return mix(W3,W4,(p-0.66)/0.19,.82,.78,3,6);
+    return{x:W4[0],y:W4[1],sc:.78,rot:6};
   }
+  function showHoho(){if(!hoho)return;hoho.classList.add('show');setTimeout(function(){hoho.classList.remove('show');},2200);}
   function dropGifts(rx,ry){
-    giftsLayer.innerHTML='';
-    for(var i=0;i<3;i++){(function(i){
+    giftsLayer.innerHTML='';showHoho();
+    for(var i=0;i<6;i++){(function(i){
       setTimeout(function(){
         if(!xmas||xmas.classList.contains('hide'))return;
         var g=document.createElement('div');g.className='xgift';g.innerHTML=giftSVG(COL[i]);
         giftsLayer.appendChild(g);
-        var tx=T[i][0],ty=T[i][1],mx=(rx+tx)/2,my=Math.min(ry,ty)-50;
+        var tx=T[i][0],ty=T[i][1],mx=(rx+tx)/2,my=Math.min(ry,ty)-46;
         var kf=[
           {transform:'translate('+rx+'px,'+ry+'px) translate(-50%,-50%) scale(.5) rotate(0deg)',opacity:.85},
-          {transform:'translate('+mx+'px,'+my+'px) translate(-50%,-50%) scale(1) rotate(200deg)',opacity:1,offset:.5},
+          {transform:'translate('+mx+'px,'+my+'px) translate(-50%,-50%) scale(1) rotate(180deg)',opacity:1,offset:.55},
           {transform:'translate('+tx+'px,'+ty+'px) translate(-50%,-50%) scale(1) rotate(360deg)',opacity:1}
         ];
-        g.animate(kf,{duration:950,easing:'cubic-bezier(.25,.46,.45,.94)',fill:'forwards'});
-      },i*170);
+        g.animate(kf,{duration:1700,easing:'cubic-bezier(.3,.3,.5,1)',fill:'forwards'});
+      },i*300);
     })(i);}
   }
   function loop(t){
@@ -897,7 +910,7 @@ const AGENDA = [
     lastP=p;
     var s=at(p);
     santa.style.transform='translate('+s.x+'px,'+s.y+'px) translate(-50%,-50%) scale('+s.sc+') rotate('+s.rot+'deg)';
-    if(!dropped&&p>=0.40){dropped=true;dropGifts(s.x,s.y-8);}
+    if(!dropped&&p>=0.42){dropped=true;dropGifts(s.x,s.y-8);}
     raf2=requestAnimationFrame(loop);
   }
   var started=false;

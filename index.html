@@ -715,9 +715,9 @@ const AGENDA = [
 
 <script>
 (function(){
-  function daysToXmas(){var n=new Date(),y=n.getFullYear();var x=new Date(y,11,25);
-    if(n> new Date(y,11,25,23,59,59)) x=new Date(y+1,11,25);
-    var d=Math.ceil((x-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/86400000);return d;}
+  function daysToXmas(){var n=new Date(),y=n.getFullYear(),today=new Date(y,n.getMonth(),n.getDate());
+    var x=new Date(y,11,24);if(today>x) x=new Date(y+1,11,24);
+    return Math.round((x-today)/86400000);}
   var el=document.getElementById('xmasCount');
   if(el){var d=daysToXmas();el.textContent= d<=0 ? '★ ¡Hoy es Navidad! 🎁' : (d===1?'★ ¡Falta 1 día para Navidad!':'★ Faltan '+d+' días para Navidad');}
 })();

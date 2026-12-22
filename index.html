@@ -27,8 +27,10 @@
   .xmas-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);background:#fff;border:1px solid #ffd0e4;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(255,61,139,.12)}
   #xsnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
   .xsanta{position:absolute;top:0;left:0;z-index:3;width:clamp(150px,22vw,250px);pointer-events:none;will-change:transform;
-    filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));animation:xfly 15s ease-in-out infinite}
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transform:translate(-300px,-300px)}
   .xsanta svg{width:100%;height:auto;display:block;animation:xbob 1.2s ease-in-out infinite}
+  .xgifts{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .xgift{position:absolute;top:0;left:0;width:clamp(26px,3vw,38px);will-change:transform;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
   @keyframes xbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   @keyframes xfly{
     0%{transform:translate(-62vw,6vh) scale(.82) rotate(-5deg)}
@@ -306,6 +308,7 @@
 <!-- Pantalla de bienvenida Navidad -->
 <div class="xmas" id="xmas">
   <canvas id="xsnow" aria-hidden="true"></canvas>
+  <div class="xgifts" id="xgifts" aria-hidden="true"></div>
   <div class="xsanta" aria-hidden="true">
     <svg viewBox="0 0 322 150">
       <defs>
@@ -835,6 +838,72 @@ const AGENDA = [
     raf=requestAnimationFrame(f);}
   window.addEventListener('resize',function(){if(document.getElementById('xmas')&&!document.getElementById('xmas').classList.contains('hide'))size();});
   size();raf=requestAnimationFrame(f);
+})();
+/* Santa pasa por el arbol, lanza 3 regalos al costado y se va volando */
+(function(){
+  var xmas=document.getElementById('xmas'),santa=document.querySelector('.xsanta'),
+      giftsLayer=document.getElementById('xgifts'),tree=document.querySelector('.xmas-tree');
+  if(!xmas||!santa||!giftsLayer)return;
+  var D=9000, W0,W1,W2,W3,W4, T=[], raf2, lastP=1, dropped=false;
+  var COL=[['#ff5fa2','#fff'],['#43a8ff','#ffe27a'],['#39d353','#fff']];
+  function giftSVG(c){return '<svg viewBox="0 0 40 40">'+
+    '<rect x="5" y="16" width="30" height="21" rx="3" fill="'+c[0]+'"/>'+
+    '<rect x="5" y="16" width="30" height="7" rx="3" fill="rgba(255,255,255,.25)"/>'+
+    '<rect x="17" y="16" width="6" height="21" fill="'+c[1]+'"/>'+
+    '<rect x="3" y="12" width="34" height="7" rx="3" fill="'+c[0]+'"/>'+
+    '<rect x="17" y="12" width="6" height="7" fill="'+c[1]+'"/>'+
+    '<path d="M20 12 C 13 3 6 7 10 12 M20 12 C 27 3 34 7 30 12" stroke="'+c[1]+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
+    '</svg>';}
+  function calc(){
+    var Wd=window.innerWidth,H=window.innerHeight,tr=tree?tree.getBoundingClientRect():null;
+    var px,py,gy,gx;
+    if(tr&&tr.width>20){px=tr.left+tr.width*0.30;py=tr.top+tr.height*0.05;gy=tr.bottom-14;gx=tr.left+tr.width*0.04;}
+    else{px=Wd*0.72;py=H*0.18;gy=H*0.62;gx=Wd*0.60;}
+    W0=[-200,H*0.16];W1=[Wd*0.24,H*0.10];W2=[px,py];
+    W3=[(tr?tr.right:Wd*0.85)+60,(tr?tr.top+tr.height*0.18:H*0.30)];W4=[Wd+260,H*0.07];
+    gx=Math.max(10,gx);
+    T=[[gx,gy],[gx+(tr?tr.width*0.10:34),gy+4],[gx+(tr?tr.width*0.05:17),gy-16]];
+  }
+  function ss(t){return t*t*(3-2*t);}
+  function mix(a,b,t,s0,s1,r0,r1){var e=ss(t);return{x:a[0]+(b[0]-a[0])*e,y:a[1]+(b[1]-a[1])*e,sc:s0+(s1-s0)*e,rot:r0+(r1-r0)*e};}
+  function at(p){
+    if(p<0.20)return mix(W0,W1,p/0.20,.82,.92,-5,-3);
+    if(p<0.40)return mix(W1,W2,(p-0.20)/0.20,.92,1,-3,0);
+    if(p<0.63)return mix(W2,W3,(p-0.40)/0.23,1,.92,0,4);
+    if(p<0.84)return mix(W3,W4,(p-0.63)/0.21,.92,.8,4,7);
+    return{x:W4[0],y:W4[1],sc:.8,rot:7};
+  }
+  function dropGifts(rx,ry){
+    giftsLayer.innerHTML='';
+    for(var i=0;i<3;i++){(function(i){
+      setTimeout(function(){
+        if(!xmas||xmas.classList.contains('hide'))return;
+        var g=document.createElement('div');g.className='xgift';g.innerHTML=giftSVG(COL[i]);
+        giftsLayer.appendChild(g);
+        var tx=T[i][0],ty=T[i][1],mx=(rx+tx)/2,my=Math.min(ry,ty)-50;
+        var kf=[
+          {transform:'translate('+rx+'px,'+ry+'px) translate(-50%,-50%) scale(.5) rotate(0deg)',opacity:.85},
+          {transform:'translate('+mx+'px,'+my+'px) translate(-50%,-50%) scale(1) rotate(200deg)',opacity:1,offset:.5},
+          {transform:'translate('+tx+'px,'+ty+'px) translate(-50%,-50%) scale(1) rotate(360deg)',opacity:1}
+        ];
+        g.animate(kf,{duration:950,easing:'cubic-bezier(.25,.46,.45,.94)',fill:'forwards'});
+      },i*170);
+    })(i);}
+  }
+  function loop(t){
+    if(!xmas||xmas.classList.contains('hide')){cancelAnimationFrame(raf2);return;}
+    var p=(t%D)/D;
+    if(p<lastP){dropped=false;giftsLayer.innerHTML='';calc();}
+    lastP=p;
+    var s=at(p);
+    santa.style.transform='translate('+s.x+'px,'+s.y+'px) translate(-50%,-50%) scale('+s.sc+') rotate('+s.rot+'deg)';
+    if(!dropped&&p>=0.40){dropped=true;dropGifts(s.x,s.y-8);}
+    raf2=requestAnimationFrame(loop);
+  }
+  var started=false;
+  function start(){if(started)return;started=true;calc();lastP=1;dropped=false;raf2=requestAnimationFrame(loop);}
+  window.addEventListener('resize',function(){if(xmas&&!xmas.classList.contains('hide'))calc();});
+  if(tree&&!tree.complete){tree.addEventListener('load',start);setTimeout(start,400);}else{start();}
 })();
 function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}}
 </script>

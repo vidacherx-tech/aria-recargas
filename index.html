@@ -611,6 +611,7 @@ const PRODUCTS = [
   {id:104, cat:"Recargas especiales", special:true, name:"1.060 + 106 Diamantes", sub:"Free Fire", price:24.00, img:"assets/d4c.webp"},
   {id:105, cat:"Recargas especiales", special:true, name:"2.180 + 218 Diamantes", sub:"Free Fire", price:46.00, img:"assets/d5c.webp"},
   {id:107, cat:"Recargas especiales", special:true, name:"5.600 + 560 Diamantes", sub:"Free Fire", price:105.00, img:"assets/d6c.webp"},
+  {id:201, cat:"Pase Booyah", special:true, badge:"Disponible", cartBtn:true, name:"Pase Booyah", sub:"Free Fire", price:5.00, img:"assets/pase-booyah.webp"},
 ];
 PRODUCTS.find(p=>p.id===1).img = "assets/d1c.webp";
 
@@ -675,11 +676,13 @@ function cardSpecial(p,i){
       <circle cx="30" cy="20" r="5.5" fill="${r[1]}"/></svg></div>
     <div class="thumb light"><div class="gem"><img class="dimg" src="${p.img}" alt=""></div></div>
     <h3>${p.name}</h3>
-    <div class="verif"><span class="vdot"></span>Verificamos tu ID</div>
+    <div class="verif"><span class="vdot"></span>${p.badge||"Verificamos tu ID"}</div>
     <div class="price-row"><span class="price">${fmt(p.price)}</span></div>
-      <a class="verify-btn" href="${wa}" target="_blank" rel="noopener">
+      ${p.cartBtn
+        ? `<button class="verify-btn" id="add-${p.id}" onclick="addItem(${p.id})">🛒 Agregar al carrito</button>`
+        : `<a class="verify-btn" href="${wa}" target="_blank" rel="noopener">
         <svg viewBox="0 0 32 32" width="16" height="16" fill="#fff"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.4 1.7 6.3L4 29l7.4-1.9c1.8 1 3.9 1.5 6 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.4 1.1 1.2-4.3-.3-.4a10 10 0 0 1-1.6-5.5C5.4 9.9 10.1 5.3 16 5.3S26.6 9.9 26.6 15.5 21.9 25.8 16 25.8zm5.8-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
-        Verificar ID</a>
+        Verificar ID</a>`}
     </div>
   </div>`;
 }

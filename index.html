@@ -33,8 +33,17 @@
   @keyframes rgbmove{to{background-position:300% 0}}
   .xmas-sub{margin:0 0 18px;color:#8a6b79;font-size:17px;max-width:420px}
   .xmas-count{display:inline-block;background:#fff6da;color:#b8860b;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid #ffe6a0;margin-bottom:18px}
-  .xmas-list{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px}
-  .xmas-list li{font-weight:700;color:#5a3a49;font-size:16px}
+  .xmas-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:12px}
+  .xmas-list li{display:flex;align-items:center;gap:12px;font-weight:600;color:#6a4a57;font-size:16px;
+    background:rgba(255,255,255,.75);border:1px solid #ffd9e8;border-radius:999px;padding:9px 18px 9px 10px;width:fit-content;
+    box-shadow:0 6px 16px rgba(255,61,139,.10);transition:.18s}
+  .xmas-list li b{color:#c23a74}
+  .xmas-list li:hover{transform:translateX(4px);box-shadow:0 8px 22px rgba(255,61,139,.2)}
+  .xmas-list .xck{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900;
+    background:linear-gradient(135deg,#2fd07a,#16a34a);box-shadow:0 3px 8px rgba(22,163,74,.4);animation:xckpop 2.2s ease-in-out infinite}
+  .xmas-list li:nth-child(2) .xck{animation-delay:.3s}.xmas-list li:nth-child(3) .xck{animation-delay:.6s}
+  @keyframes xckpop{0%,100%{transform:scale(1)}50%{transform:scale(1.14);box-shadow:0 4px 14px rgba(22,163,74,.6)}}
+  @media(max-width:760px){.xmas-list li{width:auto}}
   .xmas-go{border:0;cursor:pointer;font-size:18px;font-weight:800;color:#fff;padding:16px 42px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--rose));box-shadow:0 12px 30px rgba(255,61,139,.35);transition:.15s}
   .xmas-go:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(255,61,139,.45)}
   .xmas-right{display:flex;justify-content:center}
@@ -290,9 +299,9 @@
       <p class="xmas-sub">Recargas rápidas y seguras para tus juegos favoritos.</p>
       <div class="xmas-count" id="xmasCount">★ Faltan — días para Navidad</div>
       <ul class="xmas-list">
-        <li>✔ Entrega al instante</li>
-        <li>✔ Pago con Yape</li>
-        <li>✔ Soporte siempre</li>
+        <li><span class="xck">✓</span>Entrega <b>al instante</b></li>
+        <li><span class="xck">✓</span>Pago con <b>Yape</b></li>
+        <li><span class="xck">✓</span>Soporte <b>siempre</b></li>
       </ul>
       <button class="xmas-go" onclick="closeXmas()">Ir a la tienda</button>
     </div>

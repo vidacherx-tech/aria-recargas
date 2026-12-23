@@ -94,7 +94,20 @@
   .xmas-tree .xg circle{animation:xbl 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   .xmas-tree .xg circle:nth-child(2n){animation-delay:.4s}.xmas-tree .xg circle:nth-child(3n){animation-delay:.8s}.xmas-tree .xg circle:nth-child(4n){animation-delay:1.1s}
   @keyframes xbl{0%,100%{opacity:1;filter:drop-shadow(0 0 5px currentColor)}50%{opacity:.3;filter:none}}
-  @media(max-width:760px){.xmas{align-items:flex-start;padding:14px 14px 30px}.xmas-inner{grid-template-columns:1fr;text-align:center;gap:10px}.xmas-left{display:flex;flex-direction:column;align-items:center;order:2}.xmas-right{order:1}.xmas-tree{width:min(74%,320px)}.xmas-list{align-items:center}.xmas-h1{margin:8px 0 6px}}
+  @media(max-width:760px){
+    .xmas{align-items:flex-start;padding:18px 16px 34px}
+    .xmas-inner{grid-template-columns:1fr;text-align:center;gap:6px;max-width:440px}
+    .xmas-left{display:flex;flex-direction:column;align-items:center;order:2}
+    .xmas-right{order:1;margin-bottom:4px}
+    .xmas-tree{width:min(64%,250px)}
+    .xmas-badge{font-size:11px;padding:7px 14px}
+    .xmas-h1{margin:10px 0 4px;font-size:clamp(30px,9vw,44px)}
+    .xmas-sub{font-size:15px;margin:0 auto 14px;max-width:320px}
+    .xmas-count{font-size:13px;margin-bottom:16px}
+    .xmas-list{align-items:center;gap:10px;margin-bottom:22px}
+    .xmas-list li{font-size:15px}
+    .xmas-go{font-size:17px;padding:15px 40px}
+  }
 
   #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
   .logo{position:relative}

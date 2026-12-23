@@ -698,7 +698,6 @@ function cardSpecial(p,i){
 }
 
 function addItem(id){
-  try{ if(window.ariaMusicStart) window.ariaMusicStart(); }catch(e){}
   cart[id] = (cart[id]||0)+1;
   const btn = $("#add-"+id);
   btn.textContent="✓ Agregado"; btn.classList.add('added');
@@ -881,7 +880,6 @@ const AGENDA = [
   function closePromo(go){
     if(done) return; done=true;
     pr.classList.add('hide'); setTimeout(()=>pr.remove(),300);
-    if(window.ariaMusicStart) window.ariaMusicStart();
     if(go) document.getElementById('grid').scrollIntoView({behavior:'smooth'});
   }
   pr.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();closePromo(b.hasAttribute('data-go'));}));
@@ -1017,23 +1015,7 @@ const AGENDA = [
   window.addEventListener('resize',function(){if(xmas&&!xmas.classList.contains('hide'))calc();});
   if(tree&&!tree.complete){tree.addEventListener('load',start);setTimeout(start,400);}else{start();}
 })();
-/* Lucecitas que titilan sobre el arbol (como foquitos reales) */
-(function(){
-  var wrap=document.querySelector('.xmas-treewrap');if(!wrap)return;
-  var layer=document.createElement('div');layer.className='tree-lights';layer.setAttribute('aria-hidden','true');
-  // foquitos ubicados sobre la guirnalda del arbol (x%, y%, color)
-  var LIGHTS=[[53.91,16.96,"#fff3b0"],[47.2,20.1,"#ff8fc8"],[40.94,26.57,"#8fe3ff"],[45.64,27.8,"#b6ff9e"],[56.38,27.97,"#fff7df"],[61.07,26.4,"#ffd36b"],[50.56,28.5,"#ff9e9e"],[50.78,35.49,"#fff3b0"],[42.95,38.99,"#ff8fc8"],[47.87,38.99,"#8fe3ff"],[56.38,39.51,"#b6ff9e"],[32.21,45.63,"#fff7df"],[37.36,46.5,"#ffd36b"],[44.97,47.55,"#ff9e9e"],[50.56,47.55,"#fff3b0"],[55.48,47.38,"#ff8fc8"],[61.74,46.85,"#8fe3ff"],[37.14,52.8,"#b6ff9e"],[42.28,54.02,"#fff7df"],[53.69,55.07,"#ffd36b"],[29.98,62.24,"#ff9e9e"],[71.59,62.24,"#fff3b0"],[34.9,63.11,"#ff8fc8"],[39.82,63.46,"#8fe3ff"],[46.53,63.99,"#b6ff9e"],[51.45,64.51,"#fff7df"],[56.38,63.99,"#ffd36b"],[61.3,63.46,"#ff9e9e"],[59.96,68.53,"#fff3b0"],[31.99,70.63,"#ff8fc8"],[39.37,71.85,"#8fe3ff"],[62.19,72.03,"#b6ff9e"],[67.11,71.15,"#fff7df"],[55.7,72.38,"#ffd36b"],[76.29,76.05,"#ff9e9e"],[21.25,81.12,"#fff3b0"],[27.07,81.47,"#ff8fc8"],[62.86,81.47,"#8fe3ff"],[71.36,81.82,"#b6ff9e"],[76.73,81.29,"#fff7df"],[31.99,81.99,"#ffd36b"],[40.27,82.52,"#ff9e9e"],[45.19,82.69,"#fff3b0"],[50.11,83.04,"#ff8fc8"],[56.6,82.87,"#8fe3ff"],[66.67,84.27,"#b6ff9e"],[16.11,86.71,"#fff7df"]];
-  var html='';
-  for(var i=0;i<LIGHTS.length;i++){
-    var p=LIGHTS[i];
-    var s=(6+Math.random()*3).toFixed(1);
-    var d=(1.0+Math.random()*1.6).toFixed(2);
-    var dl=(Math.random()*2.0).toFixed(2);
-    html+='<span class="tlite" style="left:'+p[0]+'%;top:'+p[1]+'%;--c:'+p[2]+';--s:'+s+'px;--d:'+d+'s;--dl:'+dl+'s"></span>';
-  }
-  layer.innerHTML=html;
-  wrap.appendChild(layer);
-})();
+
 function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}try{if(window.ariaMusicStart)window.ariaMusicStart();}catch(e){}}
 </script>
 </body>

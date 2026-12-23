@@ -1002,7 +1002,10 @@ const AGENDA = [
       W0=[-200,H*0.16]; W1=[Wd*0.22,H*0.12]; W4=[Wd+260,H*0.05];
     }
     gx=Math.max(8,gx);
-    T=[[gx,gy],[gx+w*0.09,gy+4],[gx+w*0.045,gy-18],[gx+w*0.17,gy-2],[gx+w*0.13,gy-22],[gx-w*0.02,gy-6]];
+    var gw=Math.max(26,Math.min(38,Wd*0.03))*1.08;        // ancho real del regalo + separacion
+    T=[[gx,gy],[gx+gw,gy],[gx+gw*2,gy],                    // base: 3 en fila
+       [gx+gw*0.5,gy-gw*0.88],[gx+gw*1.5,gy-gw*0.88],      // medio: 2
+       [gx+gw,gy-gw*1.76]];                                // arriba: 1
   }
   function ss(t){return t*t*(3-2*t);}
   function mix(a,b,t,s0,s1,r0,r1){var e=ss(t);return{x:a[0]+(b[0]-a[0])*e,y:a[1]+(b[1]-a[1])*e,sc:s0+(s1-s0)*e,rot:r0+(r1-r0)*e};}

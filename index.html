@@ -1032,24 +1032,6 @@ const AGENDA = [
   window.addEventListener('resize',function(){if(xmas&&!xmas.classList.contains('hide'))calc();});
   if(tree&&!tree.complete){tree.addEventListener('load',start);setTimeout(start,400);}else{start();}
 })();
-
-/* Foquitos del arbol que se prenden y apagan como luces reales */
-(function(){
-  var wrap=document.querySelector('.xmas-treewrap');if(!wrap)return;
-  var layer=document.createElement('div');layer.className='tree-lights';layer.setAttribute('aria-hidden','true');
-  var LIGHTS=[[53.91,16.96,"#fff3b0"],[47.2,20.1,"#ff5fb0"],[40.94,26.57,"#8fe3ff"],[45.64,27.8,"#8dff9a"],[56.38,27.97,"#ffffff"],[61.07,26.4,"#ffcf3d"],[50.56,28.5,"#ff7a7a"],[50.78,35.49,"#fff3b0"],[42.95,38.99,"#ff5fb0"],[47.87,38.99,"#8fe3ff"],[56.38,39.51,"#8dff9a"],[32.21,45.63,"#ffffff"],[37.36,46.5,"#ffcf3d"],[44.97,47.55,"#ff7a7a"],[50.56,47.55,"#fff3b0"],[55.48,47.38,"#ff5fb0"],[61.74,46.85,"#8fe3ff"],[37.14,52.8,"#8dff9a"],[42.28,54.02,"#ffffff"],[53.69,55.07,"#ffcf3d"],[29.98,62.24,"#ff7a7a"],[71.59,62.24,"#fff3b0"],[34.9,63.11,"#ff5fb0"],[39.82,63.46,"#8fe3ff"],[46.53,63.99,"#8dff9a"],[51.45,64.51,"#ffffff"],[56.38,63.99,"#ffcf3d"],[61.3,63.46,"#ff7a7a"],[59.96,68.53,"#fff3b0"],[31.99,70.63,"#ff5fb0"],[39.37,71.85,"#8fe3ff"],[62.19,72.03,"#8dff9a"],[67.11,71.15,"#ffffff"],[55.7,72.38,"#ffcf3d"],[76.29,76.05,"#ff7a7a"],[21.25,81.12,"#fff3b0"],[27.07,81.47,"#ff5fb0"],[62.86,81.47,"#8fe3ff"],[71.36,81.82,"#8dff9a"],[76.73,81.29,"#ffffff"],[31.99,81.99,"#ffcf3d"],[40.27,82.52,"#ff7a7a"],[45.19,82.69,"#fff3b0"],[50.11,83.04,"#ff5fb0"],[56.6,82.87,"#8fe3ff"],[66.67,84.27,"#8dff9a"],[16.11,86.71,"#ffffff"]];   // [x%, y%, color] sobre la guirnalda
-  var html='';
-  for(var i=0;i<LIGHTS.length;i++){
-    var p=LIGHTS[i];
-    var s=(7+Math.random()*3).toFixed(1);
-    var d=(1.4+Math.random()*1.9).toFixed(2);   // ritmo del parpadeo
-    var dl=(Math.random()*2.6).toFixed(2);       // desfase: unos encendidos, otros apagados
-    html+='<span class="tlite" style="left:'+p[0]+'%;top:'+p[1]+'%;--c:'+p[2]+';--s:'+s+'px;--d:'+d+'s;--dl:'+dl+'s"></span>';
-  }
-  layer.innerHTML=html;
-  wrap.appendChild(layer);
-})();
-
 function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}try{if(window.ariaMusicStart)window.ariaMusicStart();}catch(e){}}
 </script>
 </body>

@@ -74,7 +74,13 @@
   .xmas-right{display:flex;justify-content:center}
   .xmas-treewrap{position:relative;display:inline-block;line-height:0}
   .xmas-tree{width:min(100%,640px);filter:drop-shadow(0 18px 34px rgba(255,61,139,.18))}
-  .xmas-starglow{position:absolute;top:10.4%;left:50.6%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,247,200,.85),rgba(255,211,77,.3) 45%,transparent 68%);animation:xglow 2.2s ease-in-out infinite;pointer-events:none}
+  .xmas-starglow{position:absolute;top:10.4%;left:50.6%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,252,230,.98),rgba(255,221,110,.55) 38%,rgba(255,200,60,.18) 62%,transparent 72%);box-shadow:0 0 34px 8px rgba(255,222,120,.55);animation:xled 1.7s ease-in-out infinite;pointer-events:none;z-index:3}
+  @keyframes xled{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.9);box-shadow:0 0 20px 4px rgba(255,222,120,.4)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 52px 14px rgba(255,235,150,.9)}55%{opacity:.92;transform:translate(-50%,-50%) scale(1.05)}}
+  .tree-lights{position:absolute;inset:0;pointer-events:none;z-index:2}
+  .tlite{position:absolute;width:var(--s,9px);height:var(--s,9px);border-radius:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 35% 32%,#fff,var(--c,#ffd34d) 55%,transparent 74%);
+    box-shadow:0 0 7px 2px var(--c,#ffd34d);animation:tlite var(--d,1.8s) ease-in-out infinite var(--dl,0s)}
+  @keyframes tlite{0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(.6);filter:brightness(.7)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.3);filter:brightness(1.6)}}
   .xmas-tree .xtw{transform-origin:150px 28px;animation:xtw 2.4s ease-in-out infinite}
   @keyframes xtw{0%,100%{transform:translate(150px,28px) scale(1);filter:drop-shadow(0 0 4px #ffd34d)}50%{transform:translate(150px,28px) scale(1.12);filter:drop-shadow(0 0 16px #ffdf6e)}}
   .xmas-tree .xglow{animation:xglow 2.4s ease-in-out infinite}
@@ -1011,6 +1017,26 @@ const AGENDA = [
   function start(){if(started)return;started=true;calc();lastP=1;dropped=false;raf2=requestAnimationFrame(loop);}
   window.addEventListener('resize',function(){if(xmas&&!xmas.classList.contains('hide'))calc();});
   if(tree&&!tree.complete){tree.addEventListener('load',start);setTimeout(start,400);}else{start();}
+})();
+/* Lucecitas que titilan sobre el arbol (como foquitos reales) */
+(function(){
+  var wrap=document.querySelector('.xmas-treewrap');if(!wrap)return;
+  var layer=document.createElement('div');layer.className='tree-lights';layer.setAttribute('aria-hidden','true');
+  var COLS=['#ffd34d','#ff5fa2','#5ad1ff','#7CFC7A','#fff6c8','#ff7a7a','#c77bff','#ffffff'];
+  var N=30,html='';
+  for(var i=0;i<N;i++){
+    var y=18+Math.random()*74;                 // % desde arriba
+    var half=Math.max(2,((y-12)/80)*46);       // ancho del cono a esa altura
+    var x=50+(Math.random()*2-1)*half*0.92;
+    var c=COLS[(Math.random()*COLS.length)|0];
+    var s=(7+Math.random()*4).toFixed(1);
+    var d=(1.0+Math.random()*1.7).toFixed(2);
+    var dl=(Math.random()*2.2).toFixed(2);
+    html+='<span class="tlite" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;--c:'+c+';--s:'+s+'px;--d:'+d+'s;--dl:'+dl+'s"></span>';
+  }
+  layer.innerHTML=html;
+  // insertar antes de la imagen para que las luces queden sobre el arbol
+  wrap.appendChild(layer);
 })();
 function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}}
 </script>

@@ -837,69 +837,31 @@ function showToast(t){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ if($("#pay").classList.contains('open')) closePay(); else closeCart(); }});
 renderFilters(); renderGrid(); updateCart();
 
-/* 🎶 Música navideña (We Wish You a Merry Christmas, dominio público) */
+/* 🎶 Música navideña (mp3, desde el segundo 51) */
 (function(){
   const btn=document.getElementById('musicBtn'), txt=document.getElementById('musicTxt');
-  const KEY='ariaMusic';
-  let ctx,master,noise,playing=false,nextLoop=0,pumpT,userMuted=false;
-  const BPM=168, SPB=60/BPM, BAR=3, BEATS=48, LEN=BEATS*SPB;
-  const NF={G2:98,A2:110,B2:123.47,C3:130.81,D3:146.83,E3:164.81,
-    Fs3:185,G3:196,A3:220,B3:246.94,Cs4:277.18,D4:293.66,Ds4:311.13,E4:329.63,Fs4:369.99,
-    D5:587.33,E5:659.25,Fs5:739.99,G5:783.99,A5:880,B5:987.77,C6:1046.5,D6:1174.66};
-  const MEL=("G5 1,G5 .5,A5 .5,G5 .5,Fs5 .5,E5 1,E5 1,E5 1,"+
-    "A5 1,A5 .5,B5 .5,A5 .5,G5 .5,Fs5 1,D5 1,D5 1,"+
-    "B5 1,B5 .5,C6 .5,B5 .5,A5 .5,G5 1,E5 1,D5 .5,D5 .5,"+
-    "E5 1,A5 1,Fs5 1,G5 2,D5 1,"+
-    "G5 1,G5 1,G5 1,Fs5 2,Fs5 1,G5 1,Fs5 1,E5 1,D5 2,A5 1,"+
-    "B5 1,A5 1,G5 1,D6 1,D5 1,D5 .5,D5 .5,E5 1,A5 1,Fs5 1,G5 2,D5 1").split(',').map(s=>{const[a,b]=s.split(' ');return[NF[a],+b];});
-  const CH="G,C,A,D,B,Em,C,G,G,D,Em,D,G,D,C,G".split(',');
-  const BASS={G:['G2','B3','D4'],C:['C3','E4','G3'],A:['A2','Cs4','E4'],D:['D3','Fs3','A3'],
-    B:['B2','Ds4','Fs4'],Em:['E3','G3','B3']};
-
-  function tone(f,t,dur,type,vol){
-    const o=ctx.createOscillator(),g=ctx.createGain();
-    o.type=type;o.frequency.value=f;
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
-  }
-  function bell(t,vol){
-    const s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();
-    s.buffer=noise;hp.type='highpass';hp.frequency.value=7000;
-    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
-    s.connect(hp);hp.connect(g);g.connect(master);s.start(t);s.stop(t+0.1);
-  }
-  function scheduleLoop(t0){
-    let t=t0;
-    for(const[f,b] of MEL){const d=b*SPB;
-      tone(f,t,Math.max(0.18,d*0.9),'triangle',0.22);
-      tone(f*2,t,Math.min(0.5,d*0.8),'sine',0.04);
-      t+=d;}
-    CH.forEach((c,i)=>{const bt=t0+i*BAR*SPB, [r,a,b]=BASS[c];
-      tone(NF[r],bt,SPB*1.1,'sine',0.24);
-      for(const k of [1,2]){tone(NF[a],bt+k*SPB,SPB*0.45,'triangle',0.06);tone(NF[b],bt+k*SPB,SPB*0.45,'triangle',0.06);}});
-    for(let i=0;i<BEATS;i++){bell(t0+i*SPB,i%BAR===0?0.08:0.04);}
-  }
-  function pump(){
-    if(!ctx||ctx.state!=='running')return;
-    if(nextLoop-ctx.currentTime<2){scheduleLoop(nextLoop);nextLoop+=LEN;}
-  }
+  if(!btn)return;
+  const SRC='assets/musica-navidad.mp3', START=51;   // arranca en el segundo 51
+  let audio=null, playing=false, userMuted=false, firstStart=true;
   function ui(){btn.classList.toggle('on',playing);var mi=btn.querySelector('.mi');if(mi)mi.textContent=playing?'🔊':'🔇';txt.textContent=playing?'Música':'Silenciado';}
-  function start(){
-    if(!ctx){
-      ctx=new (window.AudioContext||window.webkitAudioContext)();
-      master=ctx.createGain();master.gain.value=0.5;master.connect(ctx.destination);
-      noise=ctx.createBuffer(1,ctx.sampleRate*0.2,ctx.sampleRate);
-      const ch=noise.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
-      nextLoop=ctx.currentTime+0.15;
-      pumpT=setInterval(pump,400);
-    }
-    userMuted=false;ctx.resume().then(pump);playing=true;ui();
+  function build(){
+    audio=new Audio(SRC);audio.preload='auto';audio.volume=0.5;audio.loop=false;
+    audio.setAttribute('aria-hidden','true');document.body.appendChild(audio);
+    // al terminar, vuelve al segundo 51 (se salta el intro en cada repeticion)
+    audio.addEventListener('ended',function(){try{audio.currentTime=START;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}});
   }
-  function stop(){userMuted=true;if(ctx)ctx.suspend();playing=false;ui();}
-  function autoStart(){if(userMuted)return;start();}  // respeta el silencio solo durante la visita
+  function play(){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});playing=true;ui();}
+  function start(){
+    if(!audio)build();
+    userMuted=false;
+    var go=function(){ if(firstStart){try{audio.currentTime=START;}catch(e){} firstStart=false;} play(); };
+    if(audio.readyState>=1){go();}                 // ya tiene metadatos
+    else{audio.addEventListener('loadedmetadata',go,{once:true});audio.load();}
+  }
+  function stop(){userMuted=true;if(audio)audio.pause();playing=false;ui();}
+  function autoStart(){if(userMuted)return;start();}   // respeta el silencio durante la visita
   window.ariaMusicStart=autoStart;
-  btn.addEventListener('click',()=>playing?stop():start());
+  btn.addEventListener('click',function(){playing?stop():start();});
   /* La música arranca al cerrar el anuncio o al agregar diamantes al carrito */
 })();
 

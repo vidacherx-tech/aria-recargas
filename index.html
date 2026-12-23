@@ -1037,7 +1037,7 @@ const AGENDA = [
   // insertar antes de la imagen para que las luces queden sobre el arbol
   wrap.appendChild(layer);
 })();
-function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}}
+function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}try{if(window.ariaMusicStart)window.ariaMusicStart();}catch(e){}}
 </script>
 </body>
 </html>

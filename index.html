@@ -38,6 +38,7 @@
     opacity:0;transform:scale(.5) translateY(8px);transform-origin:bottom left;transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
   .xhoho::after{content:"";position:absolute;left:22px;bottom:-7px;width:0;height:0;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
   .xhoho.show{opacity:1;transform:scale(1) translateY(0)}
+  .xstage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}  /* recorta al Santa fuera de pantalla: evita scroll lateral en iOS */
   .xgifts{position:absolute;inset:0;z-index:3;pointer-events:none}
   .xgift{position:absolute;top:0;left:0;width:clamp(22px,2.5vw,32px);will-change:transform;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
   @keyframes xbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -389,6 +390,7 @@
 <!-- Pantalla de bienvenida Navidad -->
 <div class="xmas" id="xmas">
   <canvas id="xsnow" aria-hidden="true"></canvas>
+  <div class="xstage" aria-hidden="true">
   <div class="xgifts" id="xgifts" aria-hidden="true"></div>
   <div class="xsanta" aria-hidden="true">
     <div class="xhoho" id="xhoho">¡Ho ho ho! 🎅</div>
@@ -470,6 +472,7 @@
       <path d="M88 48 C 98 44 104 34 106 26" stroke="#c1121f" stroke-width="7.5" fill="none" stroke-linecap="round"/>
       <circle cx="107" cy="24" r="5" fill="#fff"/>
     </svg>
+  </div>
   </div>
   <div class="xmas-inner">
     <div class="xmas-left">
@@ -1037,12 +1040,8 @@ const AGENDA = [
     if(el>=D){santa.style.display='none';return;} // paso una sola vez y se oculta (no queda estacionado)
     var p=el/D;
     var s=at(p);
-    var Wd=window.innerWidth, sw=(santa.offsetWidth||140)*0.5+6;
-    var sx=Math.max(sw,Math.min(Wd-sw,s.x));                 // nunca sale del borde (evita scroll lateral en iPhone)
-    var op=p<0.08?(p/0.08):(p>0.9?Math.max(0,(1-p)/0.1):1);  // aparece y desaparece desvaneciendo
-    santa.style.opacity=op;
-    santa.style.transform='translate('+sx+'px,'+s.y+'px) translate(-50%,-50%) scale('+s.sc+') rotate('+s.rot+'deg)';
-    if(!dropped&&p>=0.35){dropped=true;dropGifts(sx,s.y-8);}
+    santa.style.transform='translate('+s.x+'px,'+s.y+'px) translate(-50%,-50%) scale('+s.sc+') rotate('+s.rot+'deg)';
+    if(!dropped&&p>=0.35){dropped=true;dropGifts(s.x,s.y-8);}
     raf2=requestAnimationFrame(loop);
   }
   var started=false;

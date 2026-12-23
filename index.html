@@ -78,13 +78,23 @@
   @keyframes xled{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.9);box-shadow:0 0 20px 4px rgba(255,222,120,.4)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 52px 14px rgba(255,235,150,.9)}55%{opacity:.92;transform:translate(-50%,-50%) scale(1.05)}}
   .tree-lights{position:absolute;inset:0;pointer-events:none;z-index:2}
   .tlite{position:absolute;width:var(--s,9px);height:var(--s,9px);border-radius:50%;transform:translate(-50%,-50%);
-    background:radial-gradient(circle at 40% 38%,#fff 0%,var(--c,#ffd34d) 28%,transparent 70%);
-    box-shadow:0 0 10px 3px var(--c,#ffd34d);animation:tlite var(--d,2s) ease-in-out infinite var(--dl,0s);will-change:opacity,transform}
+    background:radial-gradient(circle at 42% 40%,#ffffff 0%,#ffffff 14%,var(--c,#ffd34d) 40%,transparent 72%);
+    box-shadow:0 0 6px 2px var(--c,#ffd34d),0 0 16px 6px var(--c,#ffd34d);animation:tlite var(--d,2s) ease-in-out infinite var(--dl,0s);will-change:opacity,transform}
   @keyframes tlite{
     0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
     10%{opacity:1;transform:translate(-50%,-50%) scale(1.35)}
     46%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
     56%,100%{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+  /* Bolitas de navidad (adornos) */
+  .torn{position:absolute;width:var(--s,3.4%);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),var(--c,#e23b4e) 46%,rgba(0,0,0,.28) 100%);
+    box-shadow:0 2px 5px rgba(0,0,0,.3),inset -2px -3px 5px rgba(0,0,0,.22);
+    animation:tbob var(--d,3s) ease-in-out infinite var(--dl,0s)}
+  .torn::before{content:"";position:absolute;left:50%;top:-20%;width:26%;height:22%;transform:translateX(-50%);
+    background:linear-gradient(#f2d680,#b8860b);border-radius:2px 2px 1px 1px}
+  .torn::after{content:"";position:absolute;left:50%;top:-34%;width:18%;height:18%;transform:translateX(-50%);
+    border:2px solid #d4af37;border-radius:50%}
+  @keyframes tbob{0%,100%{transform:translate(-50%,-50%) rotate(-3deg)}50%{transform:translate(-50%,calc(-50% - 3px)) rotate(3deg)}}
   .xmas-tree .xtw{transform-origin:150px 28px;animation:xtw 2.4s ease-in-out infinite}
   @keyframes xtw{0%,100%{transform:translate(150px,28px) scale(1);filter:drop-shadow(0 0 4px #ffd34d)}50%{transform:translate(150px,28px) scale(1.12);filter:drop-shadow(0 0 16px #ffdf6e)}}
   .xmas-tree .xglow{animation:xglow 2.4s ease-in-out infinite}
@@ -979,13 +989,13 @@ const AGENDA = [
     if(tr&&tr.width>20){
       w=tr.width; var sideRoom=tr.left>150;
       gy=Math.min(H-20,tr.bottom-14); gx=tr.left+tr.width*0.02;
-      if(sideRoom){ W2=[tr.left-30, Math.min(H*0.45, tr.top+tr.height*0.20)]; }   // costado izquierdo del arbol
-      else{ W2=[tr.left+tr.width*0.12, Math.max(H*0.07, tr.top+34)]; }            // esquina superior (movil)
-      W3=[tr.left+tr.width*0.5, Math.max(H*0.035, tr.top-40)];
+      if(sideRoom){ W2=[tr.left-30, Math.min(H*0.45, tr.top+tr.height*0.20)]; W3=[tr.left+tr.width*0.5, Math.max(H*0.035, tr.top-40)]; }   // costado izquierdo (PC)
+      else{ W2=[tr.left+tr.width*0.12, Math.max(H*0.15, tr.top+64)]; W3=[tr.left+tr.width*0.5, Math.max(H*0.12, tr.top+18)]; }            // esquina superior (movil) - mas abajo
     }else{
       w=260; gy=H*0.62; gx=Wd*0.58; W2=[Wd*0.6,H*0.3]; W3=[Wd*0.8,H*0.12];
     }
-    W0=[-200,H*0.16];W1=[Wd*0.22,H*0.12];W4=[Wd+260,H*0.05];
+    var mob=Wd<=760;
+    W0=[-200,H*0.16];W1=[Wd*0.22, mob?H*0.16:H*0.12];W4=[Wd+260, mob?H*0.15:H*0.05];
     gx=Math.max(8,gx);
     T=[[gx,gy],[gx+w*0.09,gy+4],[gx+w*0.045,gy-18],[gx+w*0.17,gy-2],[gx+w*0.13,gy-22],[gx-w*0.02,gy-6]];
   }
@@ -1032,6 +1042,42 @@ const AGENDA = [
   window.addEventListener('resize',function(){if(xmas&&!xmas.classList.contains('hide'))calc();});
   if(tree&&!tree.complete){tree.addEventListener('load',start);setTimeout(start,400);}else{start();}
 })();
+/* Decoracion del arbol: bolitas + luces que titilan */
+(function(){
+  var wrap=document.querySelector('.xmas-treewrap');if(!wrap)return;
+  var layer=document.createElement('div');layer.className='tree-lights';layer.setAttribute('aria-hidden','true');
+  var APEX=17, BASE=88, MAXHALF=42;                 // geometria del cono (% del arbol)
+  function half(y){var h=(y-APEX)/(BASE-APEX)*MAXHALF;return h<0?0:h;}
+  var ORN=['#e23b4e','#f4b63a','#2aa0e0','#ff5fa0','#ffffff','#39c06a','#b06bff'];
+  var LITE=['#fff3b0','#ff6fb0','#8fe3ff','#8dff9a','#ffffff','#ffcf3d'];
+  var rows=[33,46,60,74,85], counts=[3,4,5,6,7], html='', ci=0, li=0;
+  for(var r=0;r<rows.length;r++){
+    var y=rows[r], hw=half(y)*0.82, n=counts[r], sz=(3.0+r*0.28).toFixed(2);
+    for(var i=0;i<n;i++){
+      var fx=n===1?0:(i/(n-1)*2-1);
+      var x=50+fx*hw, yy=y+(Math.random()*2-1)*1.2;
+      var c=ORN[ci++%ORN.length];
+      var d=(2.4+Math.random()*1.8).toFixed(2), dl=(Math.random()*2).toFixed(2);
+      html+='<span class="torn" style="left:'+x.toFixed(2)+'%;top:'+yy.toFixed(2)+'%;--c:'+c+';--s:'+sz+'%;--d:'+d+'s;--dl:'+dl+'s"></span>';
+      // una luz entre bolita y bolita
+      if(i<n-1){
+        var lx=50+(fx+1/(n-1))*hw, ly=y-2.6;
+        var lc=LITE[li++%LITE.length];
+        var ld=(1.2+Math.random()*1.5).toFixed(2), ldl=(Math.random()*2.2).toFixed(2);
+        html+='<span class="tlite" style="left:'+lx.toFixed(2)+'%;top:'+ly.toFixed(2)+'%;--c:'+lc+';--s:1.7%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
+      }
+    }
+  }
+  // unas luces extra repartidas para que brille mas
+  for(var k=0;k<14;k++){
+    var y=22+Math.random()*62, hw=half(y)*0.8, x=50+(Math.random()*2-1)*hw;
+    var lc=LITE[li++%LITE.length], ld=(1.2+Math.random()*1.5).toFixed(2), ldl=(Math.random()*2.4).toFixed(2);
+    html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;--c:'+lc+';--s:1.5%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
+  }
+  layer.innerHTML=html;
+  wrap.appendChild(layer);
+})();
+
 function closeXmas(){var x=document.getElementById('xmas');if(x){x.classList.add('hide');document.body.classList.remove('xlock');setTimeout(function(){x.style.display='none';},500);}try{if(window.ariaMusicStart)window.ariaMusicStart();}catch(e){}}
 </script>
 </body>

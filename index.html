@@ -861,7 +861,8 @@ renderFilters(); renderGrid(); updateCart();
     try{localStorage.setItem(KEY,'on');}catch(e){}
   }
   function stop(){if(ctx)ctx.suspend();playing=false;ui();try{localStorage.setItem(KEY,'off');}catch(e){}}
-  window.ariaMusicStart=start;
+  function autoStart(){try{if(localStorage.getItem(KEY)==='off')return;}catch(e){}start();}  // respeta el silencio del usuario
+  window.ariaMusicStart=autoStart;
   btn.addEventListener('click',()=>playing?stop():start());
   /* La música arranca al cerrar el anuncio o al agregar diamantes al carrito */
 })();

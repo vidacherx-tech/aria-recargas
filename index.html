@@ -1086,6 +1086,9 @@ const AGENDA = [
       html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;--c:'+lc+';--s:1.6%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
     }
   }
+  // una bolita y una luz mas arriba, en el verde debajo de la estrella (PC y movil)
+  html+='<span class="torn" style="left:'+(CX+1).toFixed(1)+'%;top:21.5%;--c:#2aa0e0;--s:2.9%"></span>';
+  html+='<span class="tlite" style="left:'+(CX-5).toFixed(1)+'%;top:20%;--c:#ff6fb0;--s:1.8%;--d:1.5s;--dl:.3s"></span>';
   layer.innerHTML=html;
   wrap.appendChild(layer);
 })();

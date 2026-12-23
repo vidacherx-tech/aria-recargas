@@ -39,7 +39,7 @@
   .xhoho::after{content:"";position:absolute;left:22px;bottom:-7px;width:0;height:0;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
   .xhoho.show{opacity:1;transform:scale(1) translateY(0)}
   .xgifts{position:absolute;inset:0;z-index:3;pointer-events:none}
-  .xgift{position:absolute;top:0;left:0;width:clamp(26px,3vw,38px);will-change:transform;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+  .xgift{position:absolute;top:0;left:0;width:clamp(22px,2.5vw,32px);will-change:transform;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
   @keyframes xbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   @keyframes xfly{
     0%{transform:translate(-62vw,6vh) scale(.82) rotate(-5deg)}
@@ -1002,10 +1002,12 @@ const AGENDA = [
       W0=[-200,H*0.16]; W1=[Wd*0.22,H*0.12]; W4=[Wd+260,H*0.05];
     }
     gx=Math.max(8,gx);
-    var gw=Math.max(26,Math.min(38,Wd*0.03))*1.08;        // ancho real del regalo + separacion
-    T=[[gx,gy],[gx+gw,gy],[gx+gw*2,gy],                    // base: 3 en fila
-       [gx+gw*0.5,gy-gw*0.88],[gx+gw*1.5,gy-gw*0.88],      // medio: 2
-       [gx+gw,gy-gw*1.76]];                                // arriba: 1
+    var gh=Math.max(22,Math.min(32,Wd*0.025));             // alto real del regalo que cae
+    var Py=tr?(tr.top+tr.height*0.85):gy;                   // borde superior de los regalos pintados
+    var yA=Py-gh*0.42, yB=Py-gh*1.05;                      // apoyados encima (y unos un piso mas arriba)
+    function GX(f){return (tr?tr.left+tr.width*f:gx);}
+    T=[[GX(0.13),yA],[GX(0.25),yB],[GX(0.37),yA],          // sobre el grupo izquierdo
+       [GX(0.63),yA],[GX(0.75),yB],[GX(0.88),yA]];         // sobre el grupo derecho
   }
   function ss(t){return t*t*(3-2*t);}
   function mix(a,b,t,s0,s1,r0,r1){var e=ss(t);return{x:a[0]+(b[0]-a[0])*e,y:a[1]+(b[1]-a[1])*e,sc:s0+(s1-s0)*e,rot:r0+(r1-r0)*e};}

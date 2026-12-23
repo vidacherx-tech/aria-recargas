@@ -1064,26 +1064,28 @@ const AGENDA = [
   // bolitas repartidas por toda la cara del arbol (parejo, sin franjas)
   var rows=[25,32,39,46,53,60,67,74,81,86], counts=[1,2,3,3,4,4,5,5,6,6], html='', ci=0, li=0;
   for(var r=0;r<rows.length;r++){
-    var y=rows[r], hw=halfAt(y)*0.72, n=counts[r], sz=(2.7+r*0.11).toFixed(2);
+    var y=rows[r], hw=halfAt(y)*0.86, n=counts[r], sz=(2.7+r*0.11).toFixed(2);
     var off=(r%2)*0.5;                                  // alterna las hileras (no quedan alineadas)
     for(var i=0;i<n;i++){
-      var fx=((i+0.5+off)/ (n+off))*2-1;                // reparte sin pegarse a las puntas
-      var x=CX+fx*hw;
+      var fx=((i+0.5+off)/ (n+off))*2-1;                // reparte ancho, sin pegarse a las puntas
+      var x=CX+fx*hw+(Math.random()*2-1)*1.4;
+      var yy=y+(Math.random()*2-1)*1.3;
       var c=ORN[(ci++)%ORN.length];
-      html+='<span class="torn" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;--c:'+c+';--s:'+sz+'%"></span>';
+      html+='<span class="torn" style="left:'+x.toFixed(2)+'%;top:'+yy.toFixed(2)+'%;--c:'+c+';--s:'+sz+'%"></span>';
     }
   }
   // luces repartidas por TODO el arbol (incluido el piso de abajo), dentro de la silueta
   var lrows=[28,35,42,49,56,62,68,74,80,84], lcnt=[2,2,3,3,4,4,5,5,6,6];
   for(var lr=0;lr<lrows.length;lr++){
-    var y=lrows[lr], hw=halfAt(y)*0.70, n=lcnt[lr];
+    var y=lrows[lr], hw=halfAt(y)*0.86, n=lcnt[lr];
     if(hw<1)continue;
     var off=((lr+1)%2)*0.5;
     for(var j=0;j<n;j++){
       var fx=((j+0.5+off)/(n+off))*2-1;
-      var x=CX+fx*hw;
+      var x=CX+fx*hw+(Math.random()*2-1)*1.4;
+      var yy=y+(Math.random()*2-1)*1.3;
       var lc=LITE[(li++)%LITE.length], ld=(1.1+Math.random()*1.5).toFixed(2), ldl=(Math.random()*2.4).toFixed(2);
-      html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;--c:'+lc+';--s:1.6%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
+      html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+yy.toFixed(2)+'%;--c:'+lc+';--s:1.6%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
     }
   }
   // una bolita y una luz mas arriba, en el verde debajo de la estrella (PC y movil)

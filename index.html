@@ -805,7 +805,7 @@ renderFilters(); renderGrid(); updateCart();
 (function(){
   const btn=document.getElementById('musicBtn'), txt=document.getElementById('musicTxt');
   const KEY='ariaMusic';
-  let ctx,master,noise,playing=false,nextLoop=0,pumpT;
+  let ctx,master,noise,playing=false,nextLoop=0,pumpT,userMuted=false;
   const BPM=168, SPB=60/BPM, BAR=3, BEATS=48, LEN=BEATS*SPB;
   const NF={G2:98,A2:110,B2:123.47,C3:130.81,D3:146.83,E3:164.81,
     Fs3:185,G3:196,A3:220,B3:246.94,Cs4:277.18,D4:293.66,Ds4:311.13,E4:329.63,Fs4:369.99,
@@ -858,11 +858,10 @@ renderFilters(); renderGrid(); updateCart();
       nextLoop=ctx.currentTime+0.15;
       pumpT=setInterval(pump,400);
     }
-    ctx.resume().then(pump);playing=true;ui();
-    try{localStorage.setItem(KEY,'on');}catch(e){}
+    userMuted=false;ctx.resume().then(pump);playing=true;ui();
   }
-  function stop(){if(ctx)ctx.suspend();playing=false;ui();try{localStorage.setItem(KEY,'off');}catch(e){}}
-  function autoStart(){try{if(localStorage.getItem(KEY)==='off')return;}catch(e){}start();}  // respeta el silencio del usuario
+  function stop(){userMuted=true;if(ctx)ctx.suspend();playing=false;ui();}
+  function autoStart(){if(userMuted)return;start();}  // respeta el silencio solo durante la visita
   window.ariaMusicStart=autoStart;
   btn.addEventListener('click',()=>playing?stop():start());
   /* La música arranca al cerrar el anuncio o al agregar diamantes al carrito */

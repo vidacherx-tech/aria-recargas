@@ -107,7 +107,7 @@
     .xmas{align-items:flex-start;padding:10px 16px 34px}
     .xmas-inner{grid-template-columns:1fr;text-align:center;gap:6px;max-width:440px}
     .xmas-left{display:flex;flex-direction:column;align-items:center;order:2}
-    .xmas-right{order:1;margin-bottom:4px;margin-top:56px}
+    .xmas-right{order:1;margin-bottom:4px;margin-top:46px}
     .xmas-tree{width:min(56vw,210px)}
     .xmas-badge{font-size:11px;padding:7px 14px}
     .xmas-h1{margin:10px 0 4px;font-size:clamp(30px,9vw,44px)}
@@ -992,7 +992,7 @@ const AGENDA = [
         W2=[tr.left-30, Math.min(H*0.45, tr.top+tr.height*0.20)]; W3=[tr.left+tr.width*0.5, Math.max(H*0.035, tr.top-40)];
         W0=[-200,H*0.16]; W1=[Wd*0.22,H*0.12]; W4=[Wd+260,H*0.05];
       } else { // MOVIL: vuela en una franja ARRIBA del arbol, sin atravesarlo
-        var by=Math.max(28, tr.top-40);
+        var by=Math.max(24, tr.top-4);
         W0=[-200, by]; W1=[Wd*0.12, by];
         W2=[tr.left+tr.width*0.04, by]; W3=[tr.left+tr.width*0.52, by-4];
         W4=[Wd+240, by];
@@ -1064,7 +1064,7 @@ const AGENDA = [
   // bolitas repartidas por toda la cara del arbol (parejo, sin franjas)
   var rows=[25,32,39,46,53,60,67,74,81,86], counts=[1,2,3,3,4,4,5,5,6,6], html='', ci=0, li=0;
   for(var r=0;r<rows.length;r++){
-    var y=rows[r], hw=halfAt(y)*0.80, n=counts[r], sz=(2.7+r*0.11).toFixed(2);
+    var y=rows[r], hw=halfAt(y)*0.72, n=counts[r], sz=(2.7+r*0.11).toFixed(2);
     var off=(r%2)*0.5;                                  // alterna las hileras (no quedan alineadas)
     for(var i=0;i<n;i++){
       var fx=((i+0.5+off)/ (n+off))*2-1;                // reparte sin pegarse a las puntas
@@ -1074,16 +1074,16 @@ const AGENDA = [
     }
   }
   // luces repartidas por TODO el arbol (incluido el piso de abajo), dentro de la silueta
-  var lrows=[28,35,42,49,56,62,68,74,79,84,87], lcnt=[2,2,3,3,4,4,5,5,6,6,7];
+  var lrows=[28,35,42,49,56,62,68,74,80,84], lcnt=[2,2,3,3,4,4,5,5,6,6];
   for(var lr=0;lr<lrows.length;lr++){
-    var y=lrows[lr], hw=halfAt(y)*0.80, n=lcnt[lr];
+    var y=lrows[lr], hw=halfAt(y)*0.70, n=lcnt[lr];
     if(hw<1)continue;
     var off=((lr+1)%2)*0.5;
     for(var j=0;j<n;j++){
       var fx=((j+0.5+off)/(n+off))*2-1;
-      var x=CX+fx*hw+(Math.random()*2-1)*1.2;
+      var x=CX+fx*hw;
       var lc=LITE[(li++)%LITE.length], ld=(1.1+Math.random()*1.5).toFixed(2), ldl=(Math.random()*2.4).toFixed(2);
-      html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+(y+(Math.random()*2-1)*1.4).toFixed(2)+'%;--c:'+lc+';--s:1.6%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
+      html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;--c:'+lc+';--s:1.6%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
     }
   }
   layer.innerHTML=html;

@@ -75,13 +75,26 @@
   .xmas-right{display:flex;justify-content:center}
   .xmas-treewrap{position:relative;display:inline-block;line-height:0}
   .xmas-tree{width:min(100%,640px);filter:drop-shadow(0 18px 34px rgba(255,61,139,.18))}
-  .xmas-starglow{position:absolute;top:10.4%;left:50.6%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,252,230,.98),rgba(255,221,110,.55) 38%,rgba(255,200,60,.18) 62%,transparent 72%);animation:xled 1.9s ease-in-out infinite;pointer-events:none;z-index:3}
-  @keyframes xled{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+  .xmas-starglow{position:absolute;top:10.4%;left:50.6%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,252,230,.98),rgba(255,221,110,.55) 38%,rgba(255,200,60,.18) 62%,transparent 72%);box-shadow:0 0 34px 8px rgba(255,222,120,.55);animation:xled 1.7s ease-in-out infinite;pointer-events:none;z-index:3}
+  @keyframes xled{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.9);box-shadow:0 0 20px 4px rgba(255,222,120,.4)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 52px 14px rgba(255,235,150,.9)}55%{opacity:.92;transform:translate(-50%,-50%) scale(1.05)}}
+  @media(max-width:760px){.xmas-starglow{box-shadow:none;animation:xledM 1.9s ease-in-out infinite}}
+  @keyframes xledM{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
   .tree-lights{position:absolute;inset:0;pointer-events:none;z-index:2}
-  .tlite{position:absolute;width:var(--s,3.2%);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
-    background:radial-gradient(circle,#ffffff 0%,#ffffff 8%,var(--c,#ffd34d) 22%,transparent 58%);
-    animation:tlite var(--d,2s) ease-in-out infinite var(--dl,0s)}
-  @keyframes tlite{0%,100%{opacity:.2}50%{opacity:1}}
+  /* PC: brillo completo con box-shadow y parpadeo con escala */
+  .tlite{position:absolute;width:1.7%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 42% 40%,#ffffff 0%,#ffffff 16%,var(--c,#ffd34d) 42%,transparent 72%);
+    box-shadow:0 0 6px 2px var(--c,#ffd34d),0 0 16px 6px var(--c,#ffd34d);
+    animation:tlitePC var(--d,2s) ease-in-out infinite var(--dl,0s)}
+  @keyframes tlitePC{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    10%{opacity:1;transform:translate(-50%,-50%) scale(1.35)}
+    46%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+    56%,100%{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+  /* Movil: brillo por degradado, solo opacidad (liviano) */
+  @keyframes tliteM{0%,100%{opacity:.2}50%{opacity:1}}
+  @media(max-width:760px){
+    .tlite{width:3.2%;background:radial-gradient(circle,#ffffff 0%,#ffffff 8%,var(--c,#ffd34d) 22%,transparent 58%);box-shadow:none;animation-name:tliteM}
+  }
   /* Bolitas de navidad (adornos) */
   .torn{position:absolute;width:var(--s,3.4%);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
     background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),var(--c,#e23b4e) 46%,rgba(0,0,0,.28) 100%);
@@ -391,7 +404,6 @@
 <div class="xmas" id="xmas">
   <canvas id="xsnow" aria-hidden="true"></canvas>
   <div class="xstage" aria-hidden="true">
-  <div class="xgifts" id="xgifts" aria-hidden="true"></div>
   <div class="xsanta" aria-hidden="true">
     <div class="xhoho" id="xhoho">¡Ho ho ho! 🎅</div>
     <svg viewBox="0 0 322 150">
@@ -488,7 +500,7 @@
       <button class="xmas-go" onclick="closeXmas()">Ir a la tienda</button>
     </div>
     <div class="xmas-right" aria-hidden="true">
-      <div class="xmas-treewrap"><span class="xmas-starglow"></span><img class="xmas-tree" src="assets/arbol.webp?v=limpio3" alt="Árbol de Navidad con regalos" loading="eager"></div>
+      <div class="xmas-treewrap"><span class="xmas-starglow"></span><img class="xmas-tree" src="assets/arbol.webp?v=limpio3" alt="Árbol de Navidad con regalos" loading="eager"><div class="xgifts" id="xgifts" aria-hidden="true"></div></div>
     </div>
   </div>
 </div>
@@ -919,10 +931,12 @@ const AGENDA = [
   const x=c.getContext('2d'); let w,h,flakes=[];
   function resize(){w=c.width=innerWidth; h=c.height=innerHeight;}
   resize(); addEventListener('resize',resize);
-  const N=Math.max(38,Math.min(80,Math.floor(innerWidth/16)));
+  const MBs=innerWidth<=760;                            // movil: menos copos y sin sombra (lag)
+  const N=MBs?Math.max(38,Math.min(80,Math.floor(innerWidth/16))):Math.max(60,Math.min(150,Math.floor(innerWidth/10)));
   for(let i=0;i<N;i++){flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.6+1,s:Math.random()*0.8+0.4,o:Math.random()*0.5+0.4,d:Math.random()*Math.PI*2});}
   function frame(){
     x.clearRect(0,0,w,h);
+    if(!MBs){x.shadowColor='rgba(150,110,140,.35)';x.shadowBlur=2;}
     for(const f of flakes){
       x.globalAlpha=f.o; x.fillStyle='#ffffff';
       x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill();
@@ -947,11 +961,15 @@ const AGENDA = [
   if(el){var d=daysToXmas();el.textContent= d<=0 ? '★ ¡Hoy es Navidad! 🎁' : (d===1?'★ ¡Falta 1 día para Navidad!':'★ Faltan '+d+' días para Navidad');}
 })();
 (function(){var cv=document.getElementById('xsnow');if(!cv)return;var cx=cv.getContext('2d'),W,H,P=[],hue=0,raf;
-  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;var n=Math.round(Math.min(20,W/34));P=[];for(var i=0;i<n;i++)P.push(mk(true));}
+  var MB=window.innerWidth<=760;                        // movil: menos copos y dibujo simple
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;var n=Math.round(MB?Math.min(20,W/34):Math.min(34,W/26));P=[];for(var i=0;i<n;i++)P.push(mk(true));}
   function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-14,r:5+Math.random()*7,vy:0.58+Math.random()*0.72,vx:(Math.random()-.5)*.6,w:Math.random()*6.28,ws:.010+Math.random()*.03,rot:Math.random()*6.28,rs:(Math.random()-.5)*.03,h:Math.random()*360,a:.8+Math.random()*.2};}
   function flake(p,col){cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.strokeStyle=col;
-    cx.lineWidth=Math.max(1.2,p.r*0.18);cx.lineCap='round';cx.beginPath();
-    for(var k=0;k<6;k++){var a=k*Math.PI/3;cx.moveTo(0,0);cx.lineTo(-Math.sin(a)*p.r,-Math.cos(a)*p.r);}
+    cx.lineWidth=Math.max(1.2,p.r*0.17);cx.lineCap='round';cx.beginPath();
+    for(var k=0;k<6;k++){var a=k*Math.PI/3,c=Math.cos(a),s=Math.sin(a);
+      cx.moveTo(0,0);cx.lineTo(-s*p.r,-c*p.r);
+      if(!MB){var bx=-s*p.r*0.6,by=-c*p.r*0.6,px=c*p.r*0.22,py=-s*p.r*0.22;
+        cx.moveTo(bx,by);cx.lineTo(bx+px,by+py);cx.moveTo(bx,by);cx.lineTo(bx-px,by-py);}}
     cx.stroke();cx.restore();}
   function f(){if(!document.getElementById('xmas')||document.getElementById('xmas').classList.contains('hide')){cancelAnimationFrame(raf);return;}
     cx.clearRect(0,0,W,H);hue=(hue+.6)%360;
@@ -998,9 +1016,10 @@ const AGENDA = [
     }
     gx=Math.max(8,gx);
     var gh=Math.max(22,Math.min(32,Wd*0.025));             // alto real del regalo que cae
-    var Py=tr?(tr.top+tr.height*0.85):gy;                   // borde superior de los regalos pintados
+    var TW=tr?tr.width:300, TH=tr?tr.height:300;           // regalos anclados al arbol (coords del arbol, no viewport)
+    var Py=TH*0.85;                                         // borde superior de los regalos pintados
     var yA=Py-gh*0.42, yB=Py-gh*1.05;                      // apoyados encima (y unos un piso mas arriba)
-    function GX(f){return (tr?tr.left+tr.width*f:gx);}
+    function GX(f){return TW*f;}
     T=[[GX(0.13),yA],[GX(0.25),yB],[GX(0.37),yA],          // sobre el grupo izquierdo
        [GX(0.63),yA],[GX(0.75),yB],[GX(0.88),yA]];         // sobre el grupo derecho
   }
@@ -1017,6 +1036,8 @@ const AGENDA = [
   function showHoho(){if(!hoho)return;hoho.classList.add('show');setTimeout(function(){hoho.classList.remove('show');},4400);}
   function dropGifts(rx,ry){
     giftsLayer.innerHTML='';showHoho();
+    var trr=tree?tree.getBoundingClientRect():null;        // pasar el punto de salida (Santa) a coords del arbol
+    if(trr){rx-=trr.left;ry-=trr.top;}
     for(var i=0;i<6;i++){(function(i){
       setTimeout(function(){
         if(!xmas||xmas.classList.contains('hide'))return;
@@ -1077,7 +1098,8 @@ const AGENDA = [
     }
   }
   // luces repartidas por TODO el arbol (incluido el piso de abajo), dentro de la silueta
-  var lrows=[28,35,42,49,56,62,68,74,80,84], lcnt=[1,1,2,2,3,3,3,4,4,4];
+  var mob=window.innerWidth<=760;                    // menos luces en movil (lag), full en PC
+  var lrows=[28,35,42,49,56,62,68,74,80,84], lcnt=mob?[1,1,2,2,3,3,3,4,4,4]:[2,2,3,3,4,4,5,5,6,6];
   for(var lr=0;lr<lrows.length;lr++){
     var y=lrows[lr], hw=halfAt(y)*0.86, n=lcnt[lr];
     if(hw<1)continue;
@@ -1087,12 +1109,12 @@ const AGENDA = [
       var x=CX+fx*hw+(Math.random()*2-1)*1.4;
       var yy=y+(Math.random()*2-1)*1.3;
       var lc=LITE[(li++)%LITE.length], ld=(2.6+Math.random()*2.4).toFixed(2), ldl=(Math.random()*3.2).toFixed(2);
-      html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+yy.toFixed(2)+'%;--c:'+lc+';--s:3.2%;--d:'+ld+'s;--dl:'+ldl+'s"></span>';
+      html+='<span class="tlite" style="left:'+x.toFixed(2)+'%;top:'+yy.toFixed(2)+'%;--c:'+lc+';--d:'+ld+'s;--dl:'+ldl+'s"></span>';
     }
   }
   // una bolita y una luz mas arriba, en el verde debajo de la estrella (PC y movil)
   html+='<span class="torn" style="left:'+(CX+1).toFixed(1)+'%;top:21.5%;--c:#2aa0e0;--s:2.9%"></span>';
-  html+='<span class="tlite" style="left:'+(CX-5).toFixed(1)+'%;top:20%;--c:#ff6fb0;--s:3.2%;--d:3.4s;--dl:.4s"></span>';
+  html+='<span class="tlite" style="left:'+(CX-5).toFixed(1)+'%;top:20%;--c:#ff6fb0;--d:3.4s;--dl:.4s"></span>';
   layer.innerHTML=html;
   wrap.appendChild(layer);
 })();

@@ -992,10 +992,10 @@ const AGENDA = [
         W2=[tr.left-30, Math.min(H*0.45, tr.top+tr.height*0.20)]; W3=[tr.left+tr.width*0.5, Math.max(H*0.035, tr.top-40)];
         W0=[-200,H*0.16]; W1=[Wd*0.22,H*0.12]; W4=[Wd+260,H*0.05];
       } else { // MOVIL: vuela en una franja ARRIBA del arbol, sin atravesarlo
-        var by=Math.max(24, tr.top-4);
+        var by=tr.top+tr.height*0.14;
         W0=[-200, by]; W1=[Wd*0.12, by];
-        W2=[tr.left+tr.width*0.04, by]; W3=[tr.left+tr.width*0.52, by-4];
-        W4=[Wd+240, by];
+        W2=[tr.left+tr.width*0.04, by]; W3=[tr.left-10, Math.max(8, by-tr.height*0.16)];
+        W4=[Wd+240, Math.max(8, by-tr.height*0.20)];
       }
     }else{
       w=260; gy=H*0.62; gx=Wd*0.58; W2=[Wd*0.6,H*0.3]; W3=[Wd*0.8,H*0.12];

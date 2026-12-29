@@ -54,7 +54,7 @@
   @media(max-width:760px){.xsanta{width:clamp(104px,30vw,140px)}}
   .xmas-inner{position:relative;z-index:2}
   .xmas-h1{margin:18px 0 6px;font-size:clamp(34px,6vw,60px);font-weight:900;line-height:1.05}
-  .xmas-h1 .rgbtxt{background:linear-gradient(90deg,#ff3d8b,#ff8a00,#ffd000,#39d353,#00c2ff,#7a5cff,#ff3d8b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbmove 6s ease-in-out infinite}
+  .xmas-h1 .rgbtxt{background:linear-gradient(90deg,#b8740a,#ffb300,#ffd700,#fff4b0,#ffd700,#ffb300,#b8740a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbmove 5s ease-in-out infinite}
   .xmas-h1 .xtree{-webkit-text-fill-color:initial}
   @keyframes rgbmove{to{background-position:300% 0}}
   .xmas-sub{margin:0 0 18px;color:#8a6b79;font-size:17px;max-width:420px}
@@ -489,9 +489,9 @@
   <div class="xmas-inner">
     <div class="xmas-left">
       <span class="xmas-badge">BIENVENIDO A ARIA RECARGAS</span>
-      <h1 class="xmas-h1"><span class="rgbtxt">¡Feliz Navidad!</span></h1>
+      <h1 class="xmas-h1"><span class="rgbtxt">¡Feliz Año Nuevo!</span></h1>
       <p class="xmas-sub">Recargas rápidas y seguras para tus juegos favoritos.</p>
-      <div class="xmas-count" id="xmasCount">★ Faltan — días para Navidad</div>
+      <div class="xmas-count" id="xmasCount">★ Faltan — días para Año Nuevo</div>
       <ul class="xmas-list">
         <li><span class="xck">✓</span><span class="xlbl">Entrega <b>al instante</b></span></li>
         <li><span class="xck">✓</span><span class="xlbl">Pago con <b>Yape</b></span></li>
@@ -915,12 +915,13 @@ const AGENDA = [
 
 <script>
 (function(){
-  function daysToXmas(){var n=new Date(),y=n.getFullYear(),today=new Date(y,n.getMonth(),n.getDate());
-    var x=new Date(y,11,25);if(today>x) x=new Date(y+1,11,25);
+  function daysToNY(){var n=new Date(),y=n.getFullYear(),today=new Date(y,n.getMonth(),n.getDate());
+    if(n.getMonth()===0&&n.getDate()===1)return 0;   // hoy es Año Nuevo
+    var x=new Date(y+1,0,1);                           // proximo 1 de enero
     return Math.round((x-today)/86400000);}
   if(document.getElementById('xmas')) document.body.classList.add('xlock');
   var el=document.getElementById('xmasCount');
-  if(el){var d=daysToXmas();el.textContent= d<=0 ? '★ ¡Hoy es Navidad! 🎁' : (d===1?'★ ¡Falta 1 día para Navidad!':'★ Faltan '+d+' días para Navidad');}
+  if(el){var d=daysToNY();el.textContent= d<=0 ? '★ ¡Feliz Año Nuevo! 🎉' : (d===1?'★ ¡Falta 1 día para Año Nuevo!':'★ Faltan '+d+' días para Año Nuevo');}
 })();
 (function(){var cv=document.getElementById('xsnow');if(!cv)return;var cx=cv.getContext('2d'),W,H,P=[],hue=0,raf;
   var MB=window.innerWidth<=760;                        // movil: menos copos y dibujo simple
